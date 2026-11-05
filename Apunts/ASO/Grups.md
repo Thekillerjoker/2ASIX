@@ -1,0 +1,2 @@
+![Esquema](./Esquema-Grups.svg)
+

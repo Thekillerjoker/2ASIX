@@ -1,11 +1,9 @@
-Import-Module ActiveDirectory
+# ============================================================================
+# Script per crear OUs, on el nom  de la OU és fix però la ruta és variable.
+# ============================================================================
 
-# Declarar les variables
-$NomOU = "OuDeptProva"
+Import-Module ActiveDirectory
 $RutaOU = "OU=MusicCloud,DC=musiccloud,DC=local"
 
-# Execucio
-
-New-ADOrganizationalUnit -Name $NomOU -Path $RutaOU -ProtectedFromAccidentalDeletion $false
-
-Write-Host "OU '$NomOU' a '$RutaOU' creada correctament."
+New-ADOranizationalUnit -Name "DeptFix1" -Path $RutaOU -ProtectedFromAccidentalDeletion $false
+Write-Host "S'ha creat correctament la OU a '$RutaOU'."

@@ -1,41 +1,36 @@
-# ===============================
+# ===================================================================================================
 # Escript on el nom de la OU és obligatori, si la ruta no s'especifica, hi ha una ruta per defecte
 # ===================================================================================================
 
-Import-Module ActiveDirectory
-
-# Variables
-
-$LlistaOUs = "Nomdelsdept"
-
-# Si la ruta no s'especifica hi haura la de per defecte.
+# Nom i ruta ou
+$LlistaOU = ""
 $RutaPersonalitzada = ""
-$RutaPerDefecte = "OU=MusicCloud,DC=musiccloud,DC=local"
 
-if (-not $LlistaOUs -or $LlistaOUs.Count -eq 0) {
-    Write-Host "[-] Error: El nom de la OU és obligatori."
-    exit
-}
+if (-not $LlistaOU) {
+    Write-Host "[-] Error: El nom de la OU és obligatori"
+} else {
+    foreach ($NomOU in $LlistaOU) {
+        if ( -not $RutaPersonalitzada) {
+            $RutaBase = "OU=MusicCloud,DC=musiccloud,DC=local"
+            $RutaCompleta = "OU=$NomOU,$RutaBase"
+            $Existeix = Get-ADObject -Filter "DistinguishedName -eq '$RutaCompleta'"
+            if (-not $Existeix) {
+                New-ADOrganizationalUnit -Name $NomOU -Path $RutaBase -ProtectedFromAccidentalDeletion $false
+                Write-Host "[+] No s'ha especificat cap ruta personalitzada , per tant s'utilitza la ruta per defecte '$RutaBase', s'ha creat la OU '$RutaCompleta'"
+            }
+            else {
 
-# Assignar la ruta:
-if ([string]::IsNullOrEmpty($RutaPersonalitzada)) {
-    $RutaBase = $RutaPerDefecte
-    Write-Host "[i] No s'ha especificat ruta personalitzada . S'utilitza la ruta per defecte."
-}
-else {
-    $RutaBase = $RutaPersonalitzada
-    Write-Host "[i] Utilitzant la ruta especificada : '$RutaBase'."
-}
-
-# Creacio de la OU
-foreach ($NomOU in $LlistaOUs) {
-    $RutaCompleta = "OU=$NomOU,$RutaBase"
-    $Existeix = Get-ADObject -Filter "DistinguishedName -eq '$RutaCompleta'"
-    if (-not $Existeix) {
-        New-ADOrganizationalUnit -Name $NomOU -Path $RutaBase -ProtectedFromAccidentalDeletion $false
-        Write-Host "`[+] S'ha creat la OU '$NomOU' a '$RutaBase' correctament."
-    }
-    else {
-        Write-Host "[!] L'OU '$NomOU' ja existeix i s'omet."
+                Write-Host "[!] Ja existeix la OU '$RutaCompleta' s'omet."
+            }
+        } else {
+            $RutaTotal = "OU=$NomOU,$RutaPersonalitzada"
+            $Existeix = Get-ADObject -Filter "DistinguishedName -eq '$RutaTotal'"
+            if (-not $Existeix) {
+                New-ADOrganizationalUnit -Name $NomOU -Path $RutaPersonalitzada -ProtectedFromAccidentalDeletion $false
+                Write-Host "[+] S' ha creat la OU '$NomOU' a '$RutaPersonalitzada'."
+            } else {
+                Write-Host "[!] Ja existeix la OU '$RutaCompleta' s'omet."
+            }
+        }
     }
 }

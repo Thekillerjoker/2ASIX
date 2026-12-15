@@ -7,5 +7,15 @@ function NovaOu {
 		[Parameter(Mandatory = $true)]
 		[string]$NomOU,
 		
+		[Parameter(Mandatory = $ture)]
+		[string]$RutaOU,
 		
 	)
+	try {
+		New-ADOrganizationalUnit -Name $NomOU -Path $RutaOU -ProtectedFromAcidentalDeletion $false -ErrorAction Stop
+		Write-Host "S'ha creat correctament la OU de manera fixa."
+	}
+	catch {
+		Write-Error "Erro en crear la OU '$NomOU' a '$RutaOU': $($_.Exception.Message)"
+	}
+}

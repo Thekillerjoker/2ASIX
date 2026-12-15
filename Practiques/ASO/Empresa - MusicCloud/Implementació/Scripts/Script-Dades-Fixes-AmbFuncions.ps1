@@ -12,7 +12,7 @@ function NovaOu {
 		
 	)
 	try {
-		New-ADOrganizationalUnit -Name $NomOU -Path $RutaOU -ProtectedFromAcidentalDeletion $false -ErrorAction Stop
+		New-ADOrganizationalUnit -Name $NomOU -Path $RutaOU -ProtectedFromAccidentalDeletion $false -ErrorAction Stop
 		Write-Host "S'ha creat correctament la OU de manera fixa."
 	}
 	catch {

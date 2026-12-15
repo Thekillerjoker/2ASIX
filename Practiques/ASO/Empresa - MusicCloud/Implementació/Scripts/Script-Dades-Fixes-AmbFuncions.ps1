@@ -7,7 +7,7 @@ function NovaOu {
 		[Parameter(Mandatory = $true)]
 		[string]$NomOU,
 		
-		[Parameter(Mandatory = $ture)]
+		[Parameter(Mandatory = $true)]
 		[string]$RutaOU,
 		
 	)

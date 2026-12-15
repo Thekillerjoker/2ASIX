@@ -8,7 +8,7 @@ function NovaOu {
 		[string]$NomOU,
 		
 		[Parameter(Mandatory = $true)]
-		[string]$RutaOU,
+		[string]$RutaOU
 		
 	)
 	try {

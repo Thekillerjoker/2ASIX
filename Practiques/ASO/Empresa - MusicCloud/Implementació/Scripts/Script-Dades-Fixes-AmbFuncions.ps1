@@ -19,3 +19,5 @@ function NovaOu {
 		Write-Error "Erro en crear la OU '$NomOU' a '$RutaOU': $($_.Exception.Message)"
 	}
 }
+
+NovaOu -NomOU "OUFuncions" -RutaOU "OU=MusicCloud,DC=musiccloud,DC=local"
